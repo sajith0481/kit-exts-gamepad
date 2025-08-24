@@ -134,7 +134,8 @@ class UIComponents:
             self.emitter_manager.delete_emitter(index)
             self.sphere_material_handler.delete_sphere(emitter_to_delete['prim_name'])
             del self.emitter_field_references[index]
-            self._create_coordinate_inputs_ui()
+            # Recreate the entire UI to properly refresh the emitter table
+            self._create_ui()
         else:
             print("Emitter index out of range")
 
